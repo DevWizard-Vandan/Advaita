@@ -22,6 +22,15 @@ ENV/
 data/
 MNIST/
 
+# Debug and diagnostic scratch files
+check_*.py
+debug_*.py
+inspect_*.py
+patch_*.py
+solve_*.py
+test_*.py
+find_working_analog.py
+
 # IDE & OS files
 .vscode/
 .idea/
