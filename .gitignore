@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C++ / Build artifacts
+*.so
+*.o
+*.a
+_skbuild/
+_cmake_test_compile/
+build/
+dist/
+
+# Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Datasets & Downloads
+data/
+MNIST/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Task logs
+*.log
