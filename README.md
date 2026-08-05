@@ -15,7 +15,8 @@ Advaita/
 │   ├── hardware_aware_training.py  # Hardware-Aware Training (HWA) using AnalogSGD
 │   ├── zero_power_entropy.py       # 365-Day zero-power thermodynamic drift simulation
 │   ├── edge_vision_mnist.py        # Real-World Edge AI (MNIST handwriting classification)
-│   └── advaita_cnn_cifar.py        # 2D Spatial Analog CNN with 8-bit ADC/DAC Quantization
+│   ├── advaita_cnn_cifar.py        # 2D Spatial Analog CNN with 8-bit ADC/DAC Quantization
+│   └── advaita_cnn_stable.py       # Stabilized 2D Analog CNN (Grad Clip + CosineLR)
 ├── docs/
 │   └── ADVAITA_PITCH_DLI.md        # Commercial & Technical Proposal for MeitY / DLI Scheme
 ├── tests/                          # Directory reserved for automated unit testing
@@ -52,6 +53,9 @@ python3 src/edge_vision_mnist.py
 
 # 5. 2D Spatial Analog CNN (CIFAR-10) with 8-Bit ADC/DAC Quantization Limits
 python3 src/advaita_cnn_cifar.py
+
+# 6. Mathematically Stabilized 2D Analog CNN (Grad Clip + CosineLR)
+python3 src/advaita_cnn_stable.py
 ```
 
 ---
@@ -65,6 +69,7 @@ python3 src/advaita_cnn_cifar.py
 | **`zero_power_entropy.py`** | NVM Retention | Sustains 365 days non-powered storage with 0.00 W refresh |
 | **`edge_vision_mnist.py`** | Real-World Vision | **94.41% Validation Accuracy** in 4 epochs under active PCM noise |
 | **`advaita_cnn_cifar.py`** | 2D Spatial CNN | Converges 2D convolutions over 8-bit quantized ADC/DAC crossbars |
+| **`advaita_cnn_stable.py`** | Stabilization | Eliminates noise swings; smooth accuracy climb (**58.27% Train Acc**) |
 
 ---
 
