@@ -11,6 +11,8 @@ Advaita solves the **Von Neumann Memory Wall** by computing matrix-vector multip
 ```text
 Advaita/
 ├── src/
+│   ├── __init__.py                 # Advaita Enterprise SDK Package initialization
+│   ├── advaita_compiler.py         # Automated Digital-to-Analog Compiler (`convert_to_analog`)
 │   ├── analog_benchmark.py         # Digital vs Analog linear layer baseline benchmark
 │   ├── hardware_aware_training.py  # Hardware-Aware Training (HWA) using AnalogSGD
 │   ├── zero_power_entropy.py       # 365-Day zero-power thermodynamic drift simulation
@@ -18,6 +20,7 @@ Advaita/
 │   ├── advaita_cnn_cifar.py        # 2D Spatial Analog CNN with 8-bit ADC/DAC Quantization
 │   ├── advaita_cnn_stable.py       # Stabilized 2D Analog CNN (Grad Clip + CosineLR)
 │   └── advaita_attention.py        # 8-Bit Quantized Analog Multi-Head Self-Attention
+├── demo_sdk.py                     # SDK Validation: Automated digital-to-analog chip conversion
 ├── docs/
 │   └── ADVAITA_PITCH_DLI.md        # Commercial & Technical Proposal for MeitY / DLI Scheme
 ├── tests/                          # Directory reserved for automated unit testing
@@ -28,37 +31,49 @@ Advaita/
 
 ---
 
-## 🚀 Getting Started & Execution Guide
+## 🛠️ Advaita Automated SDK Compiler
 
-### Prerequisites
-- Linux or WSL2 (Ubuntu 22.04/24.04)
-- Python 3.10+
-- Conda / Micromamba environment with PyTorch 2.5.1, OpenBLAS, and AIHWKit 1.1.0
+Convert any conventional PyTorch model into a physical analog mixed-signal silicon IP model in one line of code:
 
-### Running the Core IP Modules
+```python
+from src.advaita_compiler import convert_to_analog
+
+# 1. Define or load standard digital PyTorch model
+digital_model = MyPyTorchModel()
+
+# 2. Automatically compile to physical Analog Crossbar IP model with 8-bit ADC/DAC limits
+analog_model = convert_to_analog(digital_model, adc_bits=8, dac_bits=8, noise_level=0.05)
+```
+
+---
+
+## 🚀 Execution Guide
 
 Execute the modules inside your WSL / Linux Conda environment:
 
 ```bash
-# 1. Analog vs Digital Baseline Benchmark
+# 1. SDK Automated Digital-to-Analog Compiler Validation
+python3 demo_sdk.py
+
+# 2. Analog vs Digital Baseline Benchmark
 python3 src/analog_benchmark.py
 
-# 2. Hardware-Aware Training (HWA) Convergence Proof
+# 3. Hardware-Aware Training (HWA) Convergence Proof
 python3 src/hardware_aware_training.py
 
-# 3. Zero-Electricity Thermodynamic Entropy Drift Test (1 Day, 1 Month, 1 Year)
+# 4. Zero-Electricity Thermodynamic Entropy Drift Test (1 Day, 1 Month, 1 Year)
 python3 src/zero_power_entropy.py
 
-# 4. Real-World Edge AI: MNIST Handwriting Classification (94.41% Accuracy)
+# 5. Real-World Edge AI: MNIST Handwriting Classification (94.41% Accuracy)
 python3 src/edge_vision_mnist.py
 
-# 5. 2D Spatial Analog CNN (CIFAR-10) with 8-Bit ADC/DAC Quantization Limits
+# 6. 2D Spatial Analog CNN (CIFAR-10) with 8-Bit ADC/DAC Quantization Limits
 python3 src/advaita_cnn_cifar.py
 
-# 6. Mathematically Stabilized 2D Analog CNN (Grad Clip + CosineLR)
+# 7. Mathematically Stabilized 2D Analog CNN (Grad Clip + CosineLR)
 python3 src/advaita_cnn_stable.py
 
-# 7. 8-Bit Quantized Analog Multi-Head Self-Attention Transformer Layer
+# 8. 8-Bit Quantized Analog Multi-Head Self-Attention Transformer Layer
 python3 src/advaita_attention.py
 ```
 
@@ -68,6 +83,7 @@ python3 src/advaita_attention.py
 
 | Module | Purpose | Key Result / Metric |
 | :--- | :--- | :--- |
+| **`demo_sdk.py`** | Automated SDK | Compiles digital PyTorch models to AIMC crossbars ($\text{MAE} = 0.0441$) |
 | **`analog_benchmark.py`** | Physics Baseline | Quantifies digital vs analog output deviation ($\text{MAE} = 0.1217$) |
 | **`hardware_aware_training.py`** | Noise Convergence | MSE Loss dropped from `31.32` to `0.608` (**98.06% reduction**) |
 | **`zero_power_entropy.py`** | NVM Retention | Sustains 365 days non-powered storage with 0.00 W refresh |
