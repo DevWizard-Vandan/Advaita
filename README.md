@@ -16,7 +16,8 @@ Advaita/
 │   ├── zero_power_entropy.py       # 365-Day zero-power thermodynamic drift simulation
 │   ├── edge_vision_mnist.py        # Real-World Edge AI (MNIST handwriting classification)
 │   ├── advaita_cnn_cifar.py        # 2D Spatial Analog CNN with 8-bit ADC/DAC Quantization
-│   └── advaita_cnn_stable.py       # Stabilized 2D Analog CNN (Grad Clip + CosineLR)
+│   ├── advaita_cnn_stable.py       # Stabilized 2D Analog CNN (Grad Clip + CosineLR)
+│   └── advaita_attention.py        # 8-Bit Quantized Analog Multi-Head Self-Attention
 ├── docs/
 │   └── ADVAITA_PITCH_DLI.md        # Commercial & Technical Proposal for MeitY / DLI Scheme
 ├── tests/                          # Directory reserved for automated unit testing
@@ -56,6 +57,9 @@ python3 src/advaita_cnn_cifar.py
 
 # 6. Mathematically Stabilized 2D Analog CNN (Grad Clip + CosineLR)
 python3 src/advaita_cnn_stable.py
+
+# 7. 8-Bit Quantized Analog Multi-Head Self-Attention Transformer Layer
+python3 src/advaita_attention.py
 ```
 
 ---
@@ -70,6 +74,7 @@ python3 src/advaita_cnn_stable.py
 | **`edge_vision_mnist.py`** | Real-World Vision | **94.41% Validation Accuracy** in 4 epochs under active PCM noise |
 | **`advaita_cnn_cifar.py`** | 2D Spatial CNN | Converges 2D convolutions over 8-bit quantized ADC/DAC crossbars |
 | **`advaita_cnn_stable.py`** | Stabilization | Eliminates noise swings; smooth accuracy climb (**58.27% Train Acc**) |
+| **`advaita_attention.py`** | Transformer MHA | Resolves Multi-Head Self-Attention natively ($\text{MAE} = 0.0289$) |
 
 ---
 
