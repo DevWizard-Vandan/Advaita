@@ -1,5 +1,8 @@
 import time
 import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+import aihwkit_patch
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset, Subset
@@ -98,16 +101,19 @@ def main():
     print("  [AnalogConv2d (16->32) -> ReLU -> MaxPool2d] ->")
     print("  [Flatten (2048) -> AnalogLinear (128) -> ReLU -> AnalogLinear (10)]\n")
     
-    # 5. Optimizer & Loss Function
-    learning_rate = 0.05
+    # 5. Optimizer, LR Scheduler & Loss Function
+    learning_rate = 0.005
     optimizer = AnalogSGD(model.parameters(), lr=learning_rate)
+    num_epochs = 4
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs)
     criterion = nn.CrossEntropyLoss()
     
     print(f"Optimizer          : AnalogSGD (lr={learning_rate})")
+    print("LR Scheduler       : CosineAnnealingLR")
+    print("Gradient Clipping  : clip_grad_norm_ (max_norm=1.0)")
     print(f"Loss Function      : CrossEntropyLoss\n")
     
     # 6. Training & Validation Loop (4 Epochs)
-    num_epochs = 4
     print("------------------------- Training Loop -------------------------")
     start_time = time.time()
     
@@ -123,6 +129,7 @@ def main():
             outputs = model(images)
             loss = criterion(outputs, labels)
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
             
             running_loss += loss.item() * images.size(0)
@@ -130,6 +137,7 @@ def main():
             total_train += labels.size(0)
             correct_train += (predicted == labels).sum().item()
             
+        scheduler.step()
         train_loss = running_loss / total_train
         train_acc = (correct_train / total_train) * 100.0
         
