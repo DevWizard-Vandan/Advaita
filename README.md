@@ -1,5 +1,7 @@
 # Project Advaita: Analog In-Memory Computing (AIMC) Core
 
+[![DOI](https://zenodo.org/badge/1328164402.svg)](https://doi.org/10.5281/zenodo.21855200)
+
 Welcome to **Project Advaita**, an open-source deep-tech research and intellectual property (IP) suite for **Analog In-Memory Computing (AIMC)** using IBM AIHWKit and PyTorch.
 
 Advaita solves the **Von Neumann Memory Wall** by computing matrix-vector multiplications directly inside non-volatile resistive memory crossbar arrays (Phase-Change Memory / Resistive RAM) leveraging **Ohm's Law** ($I = V \cdot G$) and **Kirchhoff's Current Law** ($I_{total} = \sum I_i$) in $\mathcal{O}(1)$ time complexity with **zero idle electrical power refresh (0.00 Watts)**.
@@ -97,3 +99,23 @@ python3 src/advaita_attention.py
 ## 📄 Proposal & Commercial Documentation
 
 For complete business plans, EDA tooling utilization, and Multi-Project Wafer (MPW) silicon tape-out plans submitted to the **India Semiconductor Mission (ISM) / MeitY**, refer to [docs/ADVAITA_PITCH_DLI.md](file:///c:/Users/VANDAN/Projects/Advaita/docs/ADVAITA_PITCH_DLI.md).
+
+---
+
+## 📖 Citation
+
+If you use Project Advaita in academic work, please cite the archived release:
+
+```bibtex
+@software{advaita_aimc_2026,
+  author    = {Vandan},
+  title     = {Project Advaita: Analog In-Memory Computing (AIMC) Core SDK},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.21855201},
+  url       = {https://doi.org/10.5281/zenodo.21855201}
+}
+```
+
+**DOI (latest):** `10.5281/zenodo.21855201`  
+**DOI (pinned release):** `10.5281/zenodo.21855200`
