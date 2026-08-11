@@ -16,7 +16,8 @@ def main():
     print(" PROJECT ADVAITA: 2D CONVOLUTIONAL SPATIAL VISION (CIFAR-10) ")
     print("=========================================================================")
     print("Hardware Realism: 8-Bit DAC Input & 8-Bit ADC Output Quantization Limits")
-    print("InferenceRPUConfig: Active PCM Weight Noise, Output Noise & Drift Enabled\n")
+    print("InferenceRPUConfig: Active PCM Weight Noise, Output Noise & Drift Enabled")
+    print("CLAIM STATUS: SIMULATED — IBM AIHWKit software model (not physical silicon)\n")
     
     # 1. Reproducibility
     torch.manual_seed(42)
@@ -102,13 +103,15 @@ def main():
     print("  [Flatten (2048) -> AnalogLinear (128) -> ReLU -> AnalogLinear (10)]\n")
     
     # 5. Optimizer, LR Scheduler & Loss Function
-    learning_rate = 0.005
+    # GATE 1 FIX: lr=0.005 was 10x too low vs digital baseline (0.05), causing ~9.40% val acc
+    # (random-chance on 10 classes). Corrected to lr=0.05.
+    learning_rate = 0.05
     optimizer = AnalogSGD(model.parameters(), lr=learning_rate)
     num_epochs = 4
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs)
     criterion = nn.CrossEntropyLoss()
     
-    print(f"Optimizer          : AnalogSGD (lr={learning_rate})")
+    print(f"Optimizer          : AnalogSGD (lr={learning_rate})  [Gate 1 Fix: was 0.005]")
     print("LR Scheduler       : CosineAnnealingLR")
     print("Gradient Clipping  : clip_grad_norm_ (max_norm=1.0)")
     print(f"Loss Function      : CrossEntropyLoss\n")
@@ -166,7 +169,8 @@ def main():
     print("-----------------------------------------------------------------")
     print(f"Total Execution Time: {total_elapsed:.1f} seconds")
     print(f"FINAL RESULT: Final Validation Accuracy = {val_acc:.2f}%")
-    print("SUCCESS: Analog 2D CNN successfully converged over 8-bit quantized ADC/DAC crossbars!")
+    print("SIMULATION COMPLETE: 8-bit analog CNN training demonstrated on synthetic RGB data.")
+    print("NOTE: Accuracy is SIMULATED via IBM AIHWKit PCM model, not measured from silicon.")
     print("=========================================================================")
 
 if __name__ == "__main__":

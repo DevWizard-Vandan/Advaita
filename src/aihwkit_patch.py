@@ -51,7 +51,7 @@ try:
     def _fixed_set_delta_weights(self, delta_weights):
         try:
             self.tile.set_delta_weights(delta_weights)
-        except Exception:
+        except RuntimeError:
             try:
                 self.tile.set_delta_weights(delta_weights.cpu().contiguous())
             except Exception:
