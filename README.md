@@ -26,29 +26,48 @@ All energy savings estimates are **simulated projections based on published lite
 
 ```text
 Advaita/
-├── src/
-│   ├── __init__.py                         # Advaita SDK Package initialization
+├── src/                                    # Advaita Core Engine & Simulators
+│   ├── __init__.py                         # Package initialization
 │   ├── advaita_compiler.py                 # Automated Digital-to-Analog Compiler
-│   ├── advaita_analyzer.py                 # Feasibility Engine: analyze(model) → FEASIBILITY_REPORT.md
-│   ├── benchmark_quantization_matrix.py    # Quantization Sweep: Digital / 8-bit / 6-bit / 4-bit
-│   ├── analog_benchmark.py                 # Digital vs Analog single-layer baseline
-│   ├── hardware_aware_training.py          # Hardware-Aware Training (HWA) convergence demo
-│   ├── zero_power_entropy.py               # 365-day NVM thermodynamic drift simulation
-│   ├── edge_vision_mnist.py                # MNIST classification under PCM noise
-│   ├── advaita_cnn_cifar.py                # 2D Analog CNN with 8-bit ADC/DAC (Gate 1 fixed)
-│   ├── advaita_cnn_stable.py               # Stabilized Analog CNN (CosineAnnealingLR)
+│   ├── advaita_analyzer.py                 # Feasibility Engine & 5-Tier Ablation Profiler
+│   ├── aihwkit_patch.py                    # C++ ABI Compatibility Layer (PyTorch 2.x)
 │   ├── advaita_attention.py                # 8-bit Quantized Multi-Head Self-Attention
-│   └── aihwkit_patch.py                    # C++ ABI Compatibility Layer (PyTorch 2.x)
-├── demo_sdk.py                             # SDK Validation: Automated digital-to-analog conversion
-├── gate1_diagnostic.py                     # Gate 1: CIFAR-10 root-cause diagnostic script
-├── docs/
-│   ├── SDK_READINESS_REPORT.md             # Formal verification sweep report
-│   ├── FEASIBILITY_AUDIT_SERVICE_BRIEF.md  # B2B Service Brief
-│   └── ADVAITA_PITCH_DLI.md                # MeitY / DLI Commercial Proposal
-├── ADVAITA_TRUTH_TABLE.md                  # Gate 1: Scientific credibility audit (all claims classified)
-├── tests/
-├── notebooks/
-└── README.md
+│   ├── advaita_cnn_cifar.py                # 2D Spatial Vision CNN Benchmark
+│   ├── advaita_cnn_stable.py               # Stabilized Analog CNN
+│   ├── hardware_aware_training.py          # Hardware-Aware Training (HWA) loop
+│   ├── zero_power_entropy.py               # 365-day NVM thermodynamic drift simulation
+│   ├── analog_benchmark.py                 # Digital vs Analog single-layer baseline
+│   ├── benchmark_quantization_matrix.py    # Quantization Sweep (4/6/8-bit)
+│   ├── edge_vision_mnist.py                # Edge Vision MNIST Demo
+│   ├── generate_report_assets.py           # Ablation Bar Chart Renderer
+│   └── render_html_report.py               # Standalone HTML Report Compiler
+├── FEASIBILITY_REPORT/                     # Customer Audit Reports & Deliverables
+│   ├── Advaita_Customer_Report_v1.0.md    # Markdown Executive Feasibility Assessment
+│   ├── Advaita_Customer_Report_v1.0.html  # Standalone Printable HTML Audit Report
+│   ├── Outreach_Template_v1.0.md           # Engineering Lead Outreach Template
+│   ├── ablation_chart.png                  # High-Resolution Ablation Visual
+│   └── results.json                        # Telemetry & Ablation Raw Data
+├── docs/                                   # Architecture, Whitepapers & Grants
+│   ├── ADVAITA_PITCH_DLI.md                # MeitY DLI Commercial Proposal
+│   ├── FEASIBILITY_AUDIT_SERVICE_BRIEF.md  # B2B Service Brief & Engagement Tiers
+│   ├── PITCH_DECK.md                       # Investor Pitch Deck Blueprint
+│   └── SDK_READINESS_REPORT.md             # Automated Verification Sweep Report
+├── models/                                 # Pre-trained Checkpoints (.pth)
+│   ├── resnet18_cifar10.pth
+│   └── resnet20_cifar10.pth
+├── tests/                                  # Categorized Test & Verification Suites
+│   ├── gate1/                              # Gate 1 Diagnostic & Sweep Ladder
+│   ├── unit/                               # Unit & Layer-Level Functionality Tests
+│   └── diagnostics/                        # C++ RPU & Hardware Inspection Helpers
+├── scripts/                                # Training & Data Ingestion Pipelines
+│   ├── download_cifar.py
+│   ├── eval_real_cifar10.py
+│   └── train_resnet18.py
+├── demo_sdk.py                             # Top-Level SDK Entry Point Demo
+├── ADVAITA_TRUTH_TABLE.md                  # Scientific Credibility Audit Matrix
+├── pitch_deck.pdf                          # Pitch Deck PDF Presentation
+├── README.md                               # Project Architecture & Overview
+└── .gitignore
 ```
 
 ---

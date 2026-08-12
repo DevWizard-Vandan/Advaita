@@ -5,6 +5,7 @@ import torch.nn as nn
 
 # Add src to sys.path for direct module import
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "src")))
+import aihwkit_patch
 
 from advaita_compiler import convert_to_analog
 
