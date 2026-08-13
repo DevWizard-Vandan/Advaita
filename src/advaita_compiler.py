@@ -5,8 +5,23 @@ import torch.nn as nn
 from aihwkit.nn import AnalogLinear, AnalogConv2d
 from aihwkit.simulator.configs import InferenceRPUConfig
 
+SUPPORTED_NOISE_MODELS = {"pcm_drift"}
+
+def _validate_compiler_inputs(adc_bits, dac_bits, noise_level, max_tile_size, noise_model):
+    for name, value in (("adc_bits", adc_bits), ("dac_bits", dac_bits)):
+        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 16:
+            raise ValueError(f"{name} must be an integer between 1 and 16")
+    if not isinstance(noise_level, (int, float)) or not math.isfinite(noise_level) or noise_level < 0:
+        raise ValueError("noise_level must be a finite non-negative number")
+    if not isinstance(max_tile_size, int) or isinstance(max_tile_size, bool) or max_tile_size < 1:
+        raise ValueError("max_tile_size must be a positive integer")
+    if noise_model not in SUPPORTED_NOISE_MODELS:
+        supported = ", ".join(sorted(SUPPORTED_NOISE_MODELS))
+        raise ValueError(f"Unsupported noise_model {noise_model!r}; supported values: {supported}")
+
 def create_rpu_config(adc_bits=8, dac_bits=8, noise_level=0.05, noise_model="pcm_drift"):
     """Generates an InferenceRPUConfig with physical ADC/DAC discretization and readout noise constraints."""
+    _validate_compiler_inputs(adc_bits, dac_bits, noise_level, 1, noise_model)
     rpu = InferenceRPUConfig()
     rpu.forward.inp_bound = 1.0
     rpu.forward.inp_res = 1.0 / (2**dac_bits - 1)
@@ -39,6 +54,9 @@ def convert_to_analog(model: nn.Module, adc_bits: int = 8, dac_bits: int = 8, no
     Returns:
         nn.Module: Transformed physical analog neural network model with compiler telemetry (.stats).
     """
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    _validate_compiler_inputs(adc_bits, dac_bits, noise_level, max_tile_size, noise_model)
     rpu_config = create_rpu_config(adc_bits=adc_bits, dac_bits=dac_bits, noise_level=noise_level, noise_model=noise_model)
     
     total_crossbar_tiles = 0
@@ -129,6 +147,9 @@ def convert_to_analog(model: nn.Module, adc_bits: int = 8, dac_bits: int = 8, no
         "total_adc_units": total_adc_units,
         "total_dac_units": total_dac_units,
         "projected_energy_savings_pct": projected_energy_savings_pct,
+        "projected_energy_savings_tier": "SIMULATED",
+        "projected_energy_savings_basis": "Literature estimate only; not measured from silicon and not computed by this compiler",
+        "compiler_version": "1.0.1",
         "large_tile_split": large_tile_split,
         "tile_module_array": tile_array_details,
         "adc_bits": adc_bits,
@@ -141,4 +162,3 @@ def convert_to_analog(model: nn.Module, adc_bits: int = 8, dac_bits: int = 8, no
     setattr(converted_model, "compiler_stats", stats_dict)
     
     return converted_model
-

@@ -119,6 +119,14 @@ report = analyze(model, target_adc_bits=8, target_dac_bits=8, noise_level=0.05)
 print(report["recommendation"])  # "GO" | "MODIFY" | "NO-GO"
 ```
 
+### Compiler telemetry and evidence labels
+
+Compiler telemetry includes `compiler_version`, `projected_energy_savings_tier`,
+and `projected_energy_savings_basis`. The energy figure is retained as a
+literature-based simulation estimate for compatibility with existing reports;
+it is not measured from silicon and is not calculated from a customer run.
+Customer-facing reports must preserve this evidence label.
+
 ---
 
 ## 🚀 Execution Guide
